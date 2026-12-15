@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.4](https://github.com/horopter-dev/horopter/compare/v0.14.3...v0.14.4) (2026-12-15)
+
+
+### Bug Fixes
+
+* **deps:** move to Go 1.27.5 and golang.org/x/net v0.64.0 ([#193](https://github.com/horopter-dev/horopter/issues/193)) ([3bc7442](https://github.com/horopter-dev/horopter/commit/3bc744244e0ecfacc44a15543cf347c746e3108f))
+
 ## [0.14.3](https://github.com/horopter-dev/horopter/compare/v0.14.2...v0.14.3) (2026-11-12)
 
 
