@@ -109,20 +109,20 @@ jobs:
         with:
           version: ${{ env.GOLANGCI_LINT_VERSION }}
 
-      # jactionlint checks this workflow itself. It was part of the branch's verified state
+      # arbitre checks this workflow itself. It was part of the branch's verified state
       # while being run by hand, which made it true only for as long as somebody remembered;
       # running it here is what makes it a gate.
       - name: Lint workflows
         env:
-          # renovate: datasource=go depName=github.com/jdx/jactionlint/v2
-          JACTIONLINT_VERSION: v2.7.2
-          # jactionlint's online rules, which replace zizmor's online audits.
-          JACTIONLINT_ONLINE: 1
+          # renovate: datasource=pypi depName=arbitre
+          ARBITRE_VERSION: 3.1.0
+          # arbitre's online rules, which replace zizmor's online audits.
+          ARBITRE_ONLINE: 1
           GITHUB_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          go install "github.com/jdx/jactionlint/v2/cmd/jactionlint@${JACTIONLINT_VERSION}"
-          jactionlint
+          pipx install "arbitre==${ARBITRE_VERSION}"
+          arbitre
 
       - name: Apply database migrations
         run: |
@@ -185,7 +185,7 @@ jobs:
         uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5  # v7.1.0
         with:
           go-version-file: go.mod
-          # No build cache in a job that pairs with goreleaser-action: jactionlint's
+          # No build cache in a job that pairs with goreleaser-action: arbitre's
           # cache-poisoning rule, and its documented remedy.
           cache: false
 
